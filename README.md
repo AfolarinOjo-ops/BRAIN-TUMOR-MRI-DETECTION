@@ -16,7 +16,7 @@ The model uses VGG16 with transfer learning and is deployed as a user-friendly w
 
 ---
 
-## ✨ Key Clinical & Technical Features
+## Key Clinical & Technical Features
 
 ### 1. Neuro-Oncology Intelligence Hub (Home Dashboard)
 - **Sub-System Telemetry Overview:** Displays processed scan counters, deployed VGG16 model version tracking, and node connection status.
