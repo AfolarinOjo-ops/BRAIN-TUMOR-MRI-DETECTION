@@ -1,10 +1,11 @@
 # Brain Tumor Classification using VGG16
 
-A deep learning-based web application for classifying brain MRI scans into different tumor categories using transfer learning with VGG16 architecture.
+A deep learning-based web application for classifying brain MRI scans into tumor categories while filtering out non-MRI inputs using transfer learning with a **VGG16** Convolutional Neural Network and **Streamlit**.
 
 ## Project Overview
 
-This project implements a brain tumor classification system that can distinguish between:
+Rather than functioning as a basic image-upload script, this system simulates an end-to-end **clinical neuro-oncology triage workflow**. It combines a fine-tuned **5-class VGG16 Convolutional Neural Network** with structured patient intake, configurable confidence thresholds, and multi-tabbed diagnostic reporting:
+
 - **Glioma Tumor**
 - **Meningioma Tumor** 
 - **Pituitary Tumor**
@@ -12,6 +13,32 @@ This project implements a brain tumor classification system that can distinguish
 - **Unknown** (external objects)
 
 The model uses VGG16 with transfer learning and is deployed as a user-friendly web application using Streamlit.
+
+---
+
+## ✨ Key Clinical & Technical Features
+
+### 1. Neuro-Oncology Intelligence Hub (Home Dashboard)
+- **Sub-System Telemetry Overview:** Displays processed scan counters, deployed VGG16 model version tracking, and node connection status.
+- **Live Node Network Throughput:** Interactive time-series chart monitoring GPU/compute utilization across system hours.
+- **Clinical Operations Portal:** Direct navigation into the guided patient intake and diagnostic pipeline.
+
+### 2. Patient Registration Intake
+- **Demographics & Scan Metadata:** Captures patient full name, gender, contact details, residential address, and **MRI Scan Orientation** (`Axial`, `Sagittal`, `Coronal`, or `Unknown`).
+- **Presenting Symptoms & Vitals Checklist:**
+  - Interactive **Glasgow Coma Scale (GCS) Score** slider (`3–15`) with built-in severity interpretation bands (`3–8` severe, `9–12` moderate, `13–15` mild/normal).
+  - **Observed Neurological Flags** checklist tracking *Chronic Projectile Headaches*, *Blurred / Bitemporal Hemianopia Vision Loss*, and *Recent Onset Seizures / Convulsions*.
+
+### 3. Tumor Detection Studio & Official Medical Record Output
+- **Configurable Confidence Thresholding:** Sidebar diagnostic slider allowing clinicians to set minimum institutional confidence baselines (e.g., `70%`) to flag low-confidence predictions.
+- **Official Medical Record Summary:** Pairs registered patient demographics, GCS score, scan orientation, and tracked symptoms alongside the primary **System Finding** and **Model Confidence** score.
+- **Multi-Tab Diagnostic Breakdown:**
+  - **Diagnostic Graph:** Bar chart visualizing class-wise softmax probability distributions across all 5 categories.
+  - **Comprehensive Pathology Findings:** Detailed clinical context for the detected tumor class.
+  - **Clinical Management Path:** Structured next-step clinical guidance and specialist referral considerations.
+  - **Consulting Clinician / Report Export:** Downloadable structured case documentation.
+
+---
 
 ## Project Structure
 
@@ -87,7 +114,7 @@ brain-tumor-classification/
 3. **Download the pre-trained model**
    Since the model file is large (~500MB), download it from the link below and place it in the project root directory:
 
-   [**Download my_model.h5**](https://drive.google.com/your-model-link-here) *(Replace with actual link)*
+   [**Download my_model.h5**](https://drive.google.com/file/d/1ayhKAFKYstvOq-Zr364cWgxxBRmnwqCC/view?usp=sharing) 
 
    Alternatively, you can train the model yourself (see Training section).
 
